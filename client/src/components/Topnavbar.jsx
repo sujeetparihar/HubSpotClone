@@ -1,15 +1,16 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { TbGlobeFilled, TbMessages } from "react-icons/tb";
 import { IoMdContacts } from "react-icons/io";
 import { IoIosSearch } from "react-icons/io";
 
 const languages = ["English", "日本語", "Deutsch", "Español", "Português", "Français"];
 const aboutOptions = [
-  "About Us",
-  "Careers",
-  "Contact Us",
-  "Investor Relations",
-  "Management Team",
+  { label: "About Us", path: "/about-us" },
+  { label: "Careers", path: "/careers" },
+  { label: "Contact Us", path: "/contact" },
+  { label: "Investor Relations", path: "/investors" },
+  { label: "Management Team", path: "/team" },
 ];
 
 const Topnavbar = () => {
@@ -23,25 +24,31 @@ const Topnavbar = () => {
   };
 
   return (
-    <div className="w-full py-4 px-4 md:px-20 bg-white shadow-sm">
-      <div className="flex justify-between items-center relative">
+    <div className="w-full h-[40px] px-4 md:px-20 bg-white flex items-center transition-all duration-300 ease-in-out">
+      <div className="flex justify-between items-center w-full">
         {/* Left Section */}
         <ul className="flex flex-wrap gap-4 text-sm font-normal font-LexendDeca">
           {/* Language Selector */}
-          <li className="relative cursor-pointer flex items-center gap-1" onClick={() => setLangOpen(!langOpen)}>
-            <TbGlobeFilled className="text-base" />
-            {selectedLang}
-            <svg
-              className={`w-3 h-3 ml-1 transition-transform duration-200 ${langOpen ? "rotate-180" : ""}`}
-              fill="currentColor"
-              viewBox="0 0 20 20"
+          <li className="relative">
+            <button
+              className="flex items-center gap-1 cursor-pointer"
+              onClick={() => setLangOpen(!langOpen)}
             >
-              <path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.23 8.29a.75.75 0 01.02-1.06z" />
-            </svg>
+              <TbGlobeFilled className="text-base" />
+              {selectedLang}
+              <svg
+                className={`w-3 h-3 ml-1 transition-transform duration-200 ${
+                  langOpen ? "rotate-180" : ""
+                }`}
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.23 8.29a.75.75 0 01.02-1.06z" />
+              </svg>
+            </button>
 
-            {/* Language Dropdown */}
             {langOpen && (
-              <ul className="absolute top-full left-0 mt-2 w-32 bg-white border rounded shadow-md z-50">
+              <ul className="absolute top-full left-0 mt-2 w-32 bg-white border rounded shadow-md z-100">
                 <div className="absolute -top-2 left-6 w-4 h-4 bg-white border-l border-t rotate-45"></div>
                 {languages.map((lang, i) => (
                   <li
@@ -56,47 +63,65 @@ const Topnavbar = () => {
             )}
           </li>
 
-          <li>High Contrast</li>
-
-          <li className="flex items-center gap-2 cursor-pointer">
-            <TbMessages className="text-base" />
-            Customer Support
+          <li>
+            <Link to="/high-contrast" className="cursor-pointer">
+              High Contrast
+            </Link>
           </li>
 
-          <li className="flex items-center gap-2 cursor-pointer">
-            <IoMdContacts className="text-base" />
-            Contact Sales
+          <li>
+            <Link to="/support" className="flex items-center gap-2 cursor-pointer">
+              <TbMessages className="text-base" />
+              Customer Support
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/contact-sales" className="flex items-center gap-2 cursor-pointer">
+              <IoMdContacts className="text-base" />
+              Contact Sales
+            </Link>
           </li>
         </ul>
 
         {/* Right Section */}
         <ul className="flex gap-5 text-sm font-normal font-LexendDeca items-center">
-          <li className="flex items-center gap-2 cursor-pointer">
-            <IoIosSearch />
-            Log in
+          <li>
+            <Link to="/login" className="flex items-center gap-2 cursor-pointer">
+              <IoIosSearch />
+              Log in
+            </Link>
           </li>
 
           {/* About Dropdown */}
-          <li className="relative cursor-pointer flex items-center gap-1" onClick={() => setAboutOpen(!aboutOpen)}>
-            About
-            <svg
-              className={`w-3 h-3 transition-transform duration-200 ${aboutOpen ? "rotate-180" : ""}`}
-              fill="currentColor"
-              viewBox="0 0 20 20"
+          <li className="relative">
+            <button
+              className="flex items-center gap-1 cursor-pointer"
+              onClick={() => setAboutOpen(!aboutOpen)}
             >
-              <path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.23 8.29a.75.75 0 01.02-1.06z" />
-            </svg>
+              About
+              <svg
+                className={`w-3 h-3 transition-transform duration-200 ${
+                  aboutOpen ? "rotate-180" : ""
+                }`}
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.23 8.29a.75.75 0 01.02-1.06z" />
+              </svg>
+            </button>
 
-            {/* About Dropdown */}
             {aboutOpen && (
-              <ul className="absolute top-full right-0 mt-2 w-52 bg-white border rounded shadow-md z-50 text-sm font-medium text-gray-900">
+              <ul className="absolute top-full right-0 mt-2 w-52 bg-white border rounded shadow-md z-100 text-sm font-medium text-gray-900">
                 <div className="absolute -top-2 right-6 w-4 h-4 bg-white border-l border-t rotate-45"></div>
                 {aboutOptions.map((item, i) => (
-                  <li
-                    key={i}
-                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                  >
-                    {item}
+                  <li key={i}>
+                    <Link
+                      to={item.path}
+                      className="block px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                    >
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
