@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import ProductsDropdown from "./dropdowns/ProductsDropdown";
+import SolutionsDropdown from "./dropdowns/SolutionsDropdown";
+import ResourcesDropdown from "./dropdowns/ResourcesDropdown";
 
 const Navbar = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -13,14 +15,12 @@ const Navbar = () => {
   return (
     <nav className="bg-white shadow-md relative z-50">
       <div className="px-4 py-4 flex justify-between items-center pl-60">
-        
         {/* Logo + Desktop nav */}
         <div className="flex items-center space-x-6">
           <Link to="/" className="text-xl font-bold text-blue-800">HubClone</Link>
 
           {/* Desktop nav links */}
           <div className="hidden md:flex items-center gap-6 font-LexendDeca relative">
-            
             {/* Products */}
             <div className="relative">
               <button
@@ -45,10 +45,13 @@ const Navbar = () => {
                 Solutions <IoIosArrowDown className="text-2xl pt-1" />
               </button>
               {openDropdown === "solutions" && (
-                <div className="absolute top-full mt-2 w-48 bg-white border rounded-md shadow-lg z-40">
-                  <Link to="/solution1" className="block px-4 py-2 text-sm hover:bg-gray-100">Solution 1</Link>
-                  <Link to="/solution2" className="block px-4 py-2 text-sm hover:bg-gray-100">Solution 2</Link>
+                <div className="absolute inset-x-0 top-full pl-75 flex justify-center mt-4 z-40">
+                <div className="w-[90vw]">
+                  <SolutionsDropdown />
                 </div>
+              </div>
+
+
               )}
             </div>
 
@@ -66,9 +69,8 @@ const Navbar = () => {
                 Resources <IoIosArrowDown className="text-2xl pt-1" />
               </button>
               {openDropdown === "resources" && (
-                <div className="absolute top-full mt-2 w-48 bg-white border rounded-md shadow-lg z-40">
-                  <Link to="/blog" className="block px-4 py-2 text-sm hover:bg-gray-100">Blog</Link>
-                  <Link to="/docs" className="block px-4 py-2 text-sm hover:bg-gray-100">Documentation</Link>
+                <div className="absolute left-[-160px] top-full mt-4.5 w-screen max-w-6xl z-40">
+                  <ResourcesDropdown />
                 </div>
               )}
             </div>

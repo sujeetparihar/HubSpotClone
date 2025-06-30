@@ -1,76 +1,163 @@
 import { Link } from "react-router-dom";
+import {
+  FiZap,
+  FiStar,
+  FiHeart,
+  FiPlay,
+  FiSettings,
+  FiTrendingUp,
+  FiTarget,
+  FiActivity,
+  FiLayers,
+  FiUsers,
+  FiGrid,
+} from "react-icons/fi";
+
+const features = [
+  {
+    icon: <FiZap className="text-orange-500 text-2xl" />, // Marketing Hub
+    title: "Marketing Hub",
+    desc: "Marketing automation software",
+    linkText: "Free and premium plans",
+    link: "/products/marketing",
+  },
+  {
+    icon: <FiStar className="text-orange-500 text-2xl" />,
+    title: "Sales Hub",
+    desc: "Sales software",
+    linkText: "Free and premium plans",
+    link: "/products/sales",
+  },
+  {
+    icon: <FiHeart className="text-orange-500 text-2xl" />,
+    title: "Service Hub",
+    desc: "Customer service software",
+    linkText: "Free and premium plans",
+    link: "/products/service",
+  },
+  {
+    icon: <FiPlay className="text-orange-500 text-2xl" />,
+    title: "Content Hub",
+    desc: "Content marketing software",
+    linkText: "Free and premium plans",
+    link: "/products/content",
+  },
+  {
+    icon: <FiSettings className="text-orange-500 text-2xl" />,
+    title: "Operations Hub",
+    desc: "Operations software",
+    linkText: "Free and premium plans",
+    link: "/products/operations",
+  },
+  {
+    icon: <FiTrendingUp className="text-orange-500 text-2xl" />,
+    title: "Commerce Hub",
+    desc: "B2B commerce software",
+    linkText: "Free and premium plans",
+    link: "/products/commerce",
+  },
+  {
+    icon: <FiTarget className="text-orange-500 text-2xl" />,
+    title: "Smart CRM",
+    desc: "AI-powered CRM software",
+    linkText: "Learn more",
+    link: "/products/smart-crm",
+  },
+  {
+    icon: <FiActivity className="text-orange-500 text-2xl" />,
+    title: "Small Business Bundle",
+    desc: "Built for startups and small businesses",
+    linkText: "Learn more",
+    link: "/products/small-business",
+  },
+];
+
+const bottomLinks = [
+  {
+    icon: <FiZap className="text-orange-500 text-xl" />,
+    title: "Breeze",
+    desc: "HubSpot's AI that powers the entire customer platform",
+    linkText: "See all AI features",
+    link: "/ai",
+  },
+  {
+    icon: <FiUsers className="text-orange-500 text-xl" />,
+    title: "Breeze Agents",
+    desc: "AI-powered specialists for marketing, sales, and service",
+    linkText: "Meet your AI growth team",
+    link: "/ai-team",
+  },
+  {
+    icon: <FiGrid className="text-orange-500 text-xl" />,
+    title: "App Marketplace",
+    desc: "Connect your favorite apps to HubSpot",
+    linkText: "See all integrations",
+    link: "/integrations",
+  },
+];
 
 const ProductsDropdown = () => {
   return (
-    <div className="absolute top-full mt-2 w-[90vw] left-1/2 transform -translate-x-1/2 bg-white border rounded-md shadow-2xl z-50 p-4 md:p-6 space-y-6 text-sm h-[80vh]">
-    
-      {/* Top Section */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        
-        {/* Left: Title & Description */}
-        <div className="max-w-full md:max-w-md">
-          <h2 className="text-lg font-semibold text-gray-800">The HubSpot Customer Platform</h2>
-          <p className="text-gray-600 mt-1">
+    <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-[90vw] max-w-7xl bg-white shadow-2xl border border-gray-200 rounded-md p-6 z-50">
+      <div className="flex flex-wrap justify-between items-start gap-6">
+        <div>
+          <h2 className="text-xl font-bold text-gray-800">
+            The HubSpot Customer Platform
+          </h2>
+          <p className="text-gray-600 max-w-xl">
             All of HubSpot's marketing, sales, and customer service software on one AI-powered platform.
           </p>
         </div>
-
-        {/* Right: Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <Link to="/get-started">
-            <button className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition w-full sm:w-auto">
-              Get Started
+        <div className="flex gap-3">
+          <Link to="/free-crm">
+            <button className="border border-gray-300 px-4 py-2 rounded-md text-blue-600 hover:bg-gray-100 font-medium">
+              🔧 Free HubSpot CRM
             </button>
           </Link>
-          <Link to="/contact-sales">
-            <button className="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-100 transition w-full sm:w-auto">
-              Contact Sales
+          <Link to="/all-products">
+            <button className="border border-gray-300 px-4 py-2 rounded-md text-blue-600 hover:bg-gray-100 font-medium">
+              🔧 Overview of all products
             </button>
           </Link>
         </div>
       </div>
 
-      {/* Middle Section – 4 Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[1, 2, 3, 4].map((item) => (
-          <div
-            key={item}
-            className="bg-gray-50 hover:bg-gray-100 p-4 rounded shadow-sm transition"
-          >
-            <h3 className="font-medium text-gray-800">Product {item}</h3>
-            <p className="text-gray-600 mt-1 text-xs">
-              Short description of Product {item}. Useful for users to quickly understand the benefit.
-            </p>
-            <Link
-              to={`/product${item}`}
-              className="text-blue-600 text-xs hover:underline mt-2 inline-block"
-            >
-              Learn More →
+      <hr className="my-6" />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        {features.map((item, i) => (
+          <div key={i} className="space-y-1">
+            <div className="flex items-center gap-2">
+              {item.icon}
+              <h3 className="font-semibold text-gray-800 text-base">
+                {item.title}
+              </h3>
+            </div>
+            <p className="text-sm text-gray-600">{item.desc}</p>
+            <Link to={item.link} className="text-blue-600 text-sm hover:underline">
+              {item.linkText}
             </Link>
           </div>
         ))}
       </div>
 
-      {/* Bottom Section – 3 Feature Blocks */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        <div className="bg-blue-50 p-4 rounded shadow hover:shadow-md transition">
-          <h4 className="font-semibold text-blue-800">AI Features</h4>
-          <p className="text-gray-700 text-sm mt-1">
-            Smart automation and insights powered by AI to drive performance.
-          </p>
-        </div>
-        <div className="bg-green-50 p-4 rounded shadow hover:shadow-md transition">
-          <h4 className="font-semibold text-green-800">Marketing Tools</h4>
-          <p className="text-gray-700 text-sm mt-1">
-            All-in-one tools to connect, convert, and retain your customers.
-          </p>
-        </div>
-        <div className="bg-yellow-50 p-4 rounded shadow hover:shadow-md transition">
-          <h4 className="font-semibold text-yellow-800">Analytics</h4>
-          <p className="text-gray-700 text-sm mt-1">
-            Get real-time reports and dashboards to make smarter decisions.
-          </p>
-        </div>
+      <hr className="my-6" />
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {bottomLinks.map((item, i) => (
+          <div key={i} className="space-y-1">
+            <div className="flex items-center gap-2">
+              {item.icon}
+              <h4 className="font-semibold text-gray-800 text-base">
+                {item.title}
+              </h4>
+            </div>
+            <p className="text-sm text-gray-600">{item.desc}</p>
+            <Link to={item.link} className="text-blue-600 text-sm hover:underline">
+              {item.linkText}
+            </Link>
+          </div>
+        ))}
       </div>
     </div>
   );
