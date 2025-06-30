@@ -1,19 +1,21 @@
 // src/App.jsx
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
-import Navbar from "./components/Navbar"
-import Footer from "./components/Footer"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-import Home from "./pages/Home"
-import Products from "./pages/Products"
-import Pricing from "./pages/Pricing"
-import Blog from "./pages/Blog"
-import Login from "./pages/Login"
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import Pricing from "./pages/Pricing";
+import Blog from "./pages/Blog";
+import Login from "./pages/Login";
+import Topnavbar from "./components/Topnavbar";
 
 const App = () => {
   return (
     <Router>
+      <Topnavbar />
       <Navbar />
-      <main className="min-h-[80vh] px-4 py-6">
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
@@ -24,7 +26,7 @@ const App = () => {
       </main>
       <Footer />
     </Router>
-  )
-}
+  );
+};
 
-export default App
+export default App;
