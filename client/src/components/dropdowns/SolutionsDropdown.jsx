@@ -1,7 +1,22 @@
+import { useRef } from "react";
 import { FaRegLightbulb } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { IoIosArrowDown } from "react-icons/io";
 
 const SolutionsDropdown = () => {
+
+
+   const scrollRef = useRef(null);
+
+    const scrollToBottom = () => {
+      if (scrollRef.current) {
+        scrollRef.current.scrollTo({
+          top: scrollRef.current.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+    };
+
   const solutions = [
     {
       id: "marketing",
@@ -56,10 +71,23 @@ const SolutionsDropdown = () => {
   ];
 
   return (
-    <div className="w-[90vw] mx-auto bg-white shadow-xl border border-gray-200 rounded-xl mt-6 scroll-smooth">
-      <div className="px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-10">
+    <div className="w-[90vw] mx-auto bg-white shadow-xl border border-gray-200 rounded-xl mt-6 relative">
+      {/* Scroll Button */}
+      <button
+        onClick={scrollToBottom}
+        className="absolute right-4 top-2 z-50 bg-white border border-gray-300 rounded-full p-1 hover:shadow-md transition"
+        title="Scroll to bottom"
+      >
+        <IoIosArrowDown className="text-xl text-gray-600" />
+      </button>
+
+      {/* Scrollable Container */}
+      <div
+        ref={scrollRef}
+        className="max-h-[75vh] overflow-y-auto scroll-smooth px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-10"
+      >
         {/* Sidebar */}
-        <div className="space-y-3">
+        <div className="space-y-3 sticky top-0 self-start bg-white z-10">
           {solutions.map((section) => (
             <Link
               key={section.id}

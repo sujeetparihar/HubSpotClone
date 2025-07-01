@@ -4,16 +4,32 @@ import { IoIosArrowDown } from "react-icons/io";
 import ProductsDropdown from "./dropdowns/ProductsDropdown";
 import SolutionsDropdown from "./dropdowns/SolutionsDropdown";
 import ResourcesDropdown from "./dropdowns/ResourcesDropdown";
+import { useEffect } from "react";
+
 
 const Navbar = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [isSticky, setIsSticky] = useState(false);
 
   const toggleDropdown = (menu) => {
     setOpenDropdown((prev) => (prev === menu ? null : menu));
   };
 
+  useEffect(() => {
+  const handleScroll = () => {
+    const topNavbarHeight = 64; // Adjust based on your Topnavbar height
+    setIsSticky(window.scrollY >= topNavbarHeight);
+  };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <nav className="bg-white shadow-md relative z-50">
+    // <nav className="bg-white shadow-md relative z-50">
+    <nav className={`bg-white shadow-md z-50 transition-transform ease-in-out duration-300 ${isSticky ? "fixed top-0 left-0 w-full" : "relative"}`}>
+
+
       <div className="px-4 py-4 flex justify-between items-center pl-60">
         {/* Logo + Desktop nav */}
         <div className="flex items-center space-x-6">
@@ -73,7 +89,8 @@ const Navbar = () => {
                 Resources <IoIosArrowDown className="text-2xl pt-1" />
               </button>
               {openDropdown === "resources" && (
-                <div className="absolute left-[-160px] top-full mt-4.5 w-screen max-w-6xl z-40">
+               <div className="absolute left-1/2 -translate-x-[48%] top-full mt-4.5 w-screen max-w-6xl z-40">
+
                   <ResourcesDropdown />
                 </div>
               )}

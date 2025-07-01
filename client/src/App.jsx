@@ -43,6 +43,9 @@ const App = () => {
           <Route path="/blog" element={<Blog />} />
           <Route path="/login" element={<Login />} />
         </Routes>
+
+
+
       </main>
       <Footer />
     </Router>

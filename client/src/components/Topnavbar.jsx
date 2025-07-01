@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { TbGlobeFilled, TbMessages } from "react-icons/tb";
 import { IoMdContacts } from "react-icons/io";
 import { IoIosSearch } from "react-icons/io";
@@ -12,11 +13,11 @@ const languages = [
   "Français",
 ];
 const aboutOptions = [
-  "About Us",
-  "Careers",
-  "Contact Us",
-  "Investor Relations",
-  "Management Team",
+  { label: "About Us", path: "/about-us" },
+  { label: "Careers", path: "/careers" },
+  { label: "Contact Us", path: "/contact" },
+  { label: "Investor Relations", path: "/investors" },
+  { label: "Management Team", path: "/team" },
 ];
 
 const Topnavbar = ({ onToggleContrast }) => {
@@ -155,6 +156,7 @@ const Topnavbar = ({ onToggleContrast }) => {
             </li>
           </ul>
         </div>
+
       </div>
     </div>
   );
