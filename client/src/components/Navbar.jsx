@@ -17,7 +17,10 @@ const Navbar = () => {
       <div className="px-4 py-4 flex justify-between items-center pl-60">
         {/* Logo + Desktop nav */}
         <div className="flex items-center space-x-6">
-          <Link to="/" className="text-xl font-bold text-blue-800">HubClone</Link>
+          <Link to="/" className="text-xl font-bold text-blue-800">
+            <img src="logo.svg" alt="logo Image" className="h-[28px] " />
+            
+          </Link>
 
           {/* Desktop nav links */}
           <div className="hidden md:flex items-center gap-6 font-LexendDeca relative">
@@ -46,17 +49,18 @@ const Navbar = () => {
               </button>
               {openDropdown === "solutions" && (
                 <div className="absolute inset-x-0 top-full pl-75 flex justify-center mt-4 z-40">
-                <div className="w-[90vw]">
-                  <SolutionsDropdown />
+                  <div className="w-[90vw]">
+                    <SolutionsDropdown />
+                  </div>
                 </div>
-              </div>
-
-
               )}
             </div>
 
             {/* Pricing */}
-            <Link to="/pricing" className="hover:text-blue-500 hover:underline text-[16px] text-gray-900">
+            <Link
+              to="/pricing"
+              className="hover:text-blue-500 hover:underline text-[16px] text-gray-900"
+            >
               Pricing
             </Link>
 
@@ -91,10 +95,27 @@ const Navbar = () => {
 
         {/* Mobile menu toggle */}
         <div className="md:hidden">
-          <button onClick={() => toggleDropdown(openDropdown === "mobile" ? null : "mobile")}>
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round"
-                d={openDropdown === "mobile" ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+          <button
+            onClick={() =>
+              toggleDropdown(openDropdown === "mobile" ? null : "mobile")
+            }
+          >
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d={
+                  openDropdown === "mobile"
+                    ? "M6 18L18 6M6 6l12 12"
+                    : "M4 6h16M4 12h16M4 18h16"
+                }
+              />
             </svg>
           </button>
         </div>
@@ -103,12 +124,24 @@ const Navbar = () => {
       {/* Mobile Dropdown Menu */}
       {openDropdown === "mobile" && (
         <div className="md:hidden px-4 pb-3 space-y-2 z-40 bg-white shadow-lg">
-          <Link to="/products" className="block text-gray-700">Products</Link>
-          <Link to="/solutions" className="block text-gray-700">Solutions</Link>
-          <Link to="/pricing" className="block text-gray-700">Pricing</Link>
-          <Link to="/blog" className="block text-gray-700">Blog</Link>
-          <Link to="/docs" className="block text-gray-700">Docs</Link>
-          <Link to="/login" className="block text-gray-700">Login</Link>
+          <Link to="/products" className="block text-gray-700">
+            Products
+          </Link>
+          <Link to="/solutions" className="block text-gray-700">
+            Solutions
+          </Link>
+          <Link to="/pricing" className="block text-gray-700">
+            Pricing
+          </Link>
+          <Link to="/blog" className="block text-gray-700">
+            Blog
+          </Link>
+          <Link to="/docs" className="block text-gray-700">
+            Docs
+          </Link>
+          <Link to="/login" className="block text-gray-700">
+            Login
+          </Link>
         </div>
       )}
     </nav>
